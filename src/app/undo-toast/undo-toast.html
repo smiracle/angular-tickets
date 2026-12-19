@@ -1,0 +1,12 @@
+<div class="undo-toast" role="status" aria-live="polite">
+  <span>{{ message() }}</span>
+  <button type="button" (click)="undo.emit()">Undo</button>
+  <button
+    type="button"
+    class="toast-dismiss"
+    (click)="dismiss.emit()"
+    aria-label="Dismiss"
+  >
+    ×
+  </button>
+</div>

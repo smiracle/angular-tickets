@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="ticket-button"
+  (click)="pressed.emit()"
+  [attr.aria-label]="alt()"
+>
+  <img
+    [src]="iconSrc()"
+    class="card-button"
+    alt=""
+    height="32"
+    width="32"
+  />
+</button>

@@ -1,0 +1,21 @@
+<div class="filter-bar">
+  <label class="visually-hidden" for="ticket-search">Search tickets</label>
+  <input
+    id="ticket-search"
+    type="search"
+    placeholder="Search by title or description..."
+    [ngModel]="search()"
+    (ngModelChange)="onSearchInput($event)"
+  />
+  <label class="visually-hidden" for="ticket-status-filter">Filter by status</label>
+  <select
+    id="ticket-status-filter"
+    [ngModel]="statusFilter()"
+    (ngModelChange)="onStatusChange($event)"
+  >
+    <option value="All">All statuses</option>
+    @for (column of columns; track column.status) {
+      <option [value]="column.status">{{ column.label }}</option>
+    }
+  </select>
+</div>

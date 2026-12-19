@@ -1,1 +1,292 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mainGrid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  min-height: 100px;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: rgb(205, 240, 240);
+  width: 100%;
+  min-height: 50px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.tagline {
+  margin-top: 10px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #f4f8f8;
+  border-bottom: 1px solid #d5e0e0;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 8px 10px;
+  border: 1px solid #9bb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Angular host elements are flex children; size those like React's column divs. */
+app-ticket-column {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media only screen and (min-width: 900px) {
+  app-ticket-column {
+    width: 33.33%;
+  }
+}
+
+app-ticket-card {
+  display: block;
+}
+
+.ticket-column {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid grey;
+  background-color: azure;
+  overflow: hidden;
+  padding: 10px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 200px;
+}
+
+.ticket-column-drop {
+  border: 1px dashed #333;
+}
+
+.column-count {
+  font-weight: normal;
+  color: #555;
+}
+
+.empty-column {
+  margin: 12px 4px;
+  color: #666;
+  font-style: italic;
+}
+
+.ticket-button {
+  border: 1px solid #777;
+  background: #fff;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.ticket-buttons {
+  margin: 6px 6px 0 0;
+  display: flex;
+  width: 40%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.ticket-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-title-button {
+  margin: 4px;
+  width: 50%;
+  overflow-wrap: break-word;
+  font-weight: bold;
+  font: inherit;
+  font-weight: bold;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #0645ad;
+}
+
+.ticket-title-button:hover,
+.ticket-title-button:focus {
+  text-decoration: underline;
+}
+
+.ticket-card {
+  border: none;
+  background-color: white;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+.ticket-card:focus {
+  outline: 2px solid #2a7;
+  outline-offset: 2px;
+}
+
+.card-description {
+  overflow-wrap: break-word;
+  margin: 4px;
+}
+
+.edit-link {
+  margin: 4px;
+  background: none;
+  border: none;
+  color: #0645ad;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+.edit-link:hover,
+.edit-link:focus {
+  text-decoration: underline;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 20;
+}
+
+.add-form {
+  background-color: lightblue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: fixed;
+  height: auto;
+  max-height: 90vh;
+  width: 360px;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: auto;
+  z-index: 30;
+}
+
+.add-form-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.add-form-input input,
+.add-form-input textarea,
+.add-form-input select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 8px;
+}
+
+.field-label {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.form-error {
+  color: #a00;
+  margin: 0 0 8px;
+}
+
+.add-ticket-margin-left {
+  margin-left: 20px;
+}
+
+.add-ticket-margin-bottom {
+  margin-bottom: 10px;
+}
+
+.card-button {
+  filter: invert(30%) sepia(32%) saturate(27%) hue-rotate(340deg)
+    brightness(96%) contrast(89%);
+}
+
+.ticket-button:hover .card-button,
+.ticket-button:focus .card-button {
+  filter: invert(59%) sepia(100%) saturate(0%) hue-rotate(157deg)
+    brightness(87%) contrast(85%);
+}
+
+.undo-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #222;
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 8px;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.undo-toast button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.toast-dismiss {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.inputBlock {
+  display: flex;
+  align-items: center;
+}

@@ -1,0 +1,9 @@
+import { Component, output } from '@angular/core';
+
+@Component({
+  selector: 'app-header',
+  templateUrl: './header.html',
+})
+export class Header {
+  readonly addTicket = output<void>();
+}

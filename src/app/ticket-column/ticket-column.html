@@ -1,0 +1,29 @@
+<section
+  [class]="isDragOver() ? 'ticket-column ticket-column-drop' : 'ticket-column'"
+  [attr.aria-label]="column().label + ' column'"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+>
+  <h4>
+    {{ column().label }}
+    <span class="column-count">({{ columnTickets().length }})</span>
+  </h4>
+
+  @if (columnTickets().length === 0) {
+    <p class="empty-column">
+      {{ isFiltered() ? 'No matching tickets.' : 'No tickets here yet.' }}
+    </p>
+  } @else {
+    @for (ticket of columnTickets(); track ticket.id) {
+      <app-ticket-card
+        [ticket]="ticket"
+        [tickets]="allTickets()"
+        (ticketsChange)="ticketsChange.emit($event)"
+        (dragStart)="onDragStart($event)"
+        (edit)="edit.emit($event)"
+        (deleteTicket)="deleteTicket.emit($event)"
+      />
+    }
+  }
+</section>

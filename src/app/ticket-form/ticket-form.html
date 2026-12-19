@@ -1,0 +1,69 @@
+<div class="modal-backdrop" (click)="onBackdropClick()" role="presentation">
+  <div
+    class="add-form"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ticket-form-title"
+    (click)="stopPropagation($event)"
+  >
+    <h2 id="ticket-form-title">
+      {{ mode() === 'edit' ? 'Edit Ticket' : 'Add Ticket' }}
+    </h2>
+    <form class="add-form-input" (submit)="onSubmit($event)">
+      <label class="field-label" for="ticket-title">Title</label>
+      <input
+        id="ticket-title"
+        #titleInput
+        type="text"
+        placeholder="Title"
+        [ngModel]="name()"
+        (ngModelChange)="onNameChange($event)"
+        name="title"
+        class="add-ticket-margin-bottom"
+        maxlength="1000"
+        [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="error() ? 'ticket-title-error' : null"
+      />
+      @if (error()) {
+        <p id="ticket-title-error" class="form-error">{{ error() }}</p>
+      }
+
+      <label class="field-label" for="ticket-description">Description</label>
+      <textarea
+        id="ticket-description"
+        placeholder="Description"
+        rows="4"
+        [ngModel]="description()"
+        (ngModelChange)="description.set($event)"
+        name="description"
+        maxlength="1000"
+      ></textarea>
+
+      <label class="field-label" for="ticket-status">Status</label>
+      <select
+        id="ticket-status"
+        name="status"
+        [ngModel]="status()"
+        (ngModelChange)="onStatusChange($event)"
+        class="add-ticket-margin-bottom"
+      >
+        @for (column of columns; track column.status) {
+          <option [value]="column.status">{{ column.label }}</option>
+        }
+      </select>
+
+      <div class="inputBlock">
+        <button type="submit">
+          {{ mode() === 'edit' ? 'Save Changes' : 'Add Ticket' }}
+        </button>
+        <button
+          type="button"
+          class="add-ticket-margin-left"
+          (click)="close.emit()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

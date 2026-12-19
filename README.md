@@ -1,59 +1,56 @@
-# MyFirstAngularApp
+# The Workflow Ticket App (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+A small Angular + TypeScript kanban board. Add, edit, search, and drag tickets across **Todo**, **In Progress**, and **Done**. Ticket data persists in `localStorage` (no backend).
 
-## Development server
+This app mirrors the functionality of the React `reacttickets` frontend so the two can be reviewed side by side.
 
-To start a local development server, run:
+## What it does
 
-```bash
-ng serve
-```
+- Create tickets with a required title, description, and starting column
+- Edit tickets (click the title or **Edit**)
+- Move tickets with arrow buttons or drag and drop
+- Search by title/description and filter by status
+- Confirm before delete, with a short **Undo** toast
+- Persist the board in the browser across refreshes
+- Basic keyboard/a11y: Escape closes dialogs, labeled icon buttons, focusable cards
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Stack
 
-## Code scaffolding
+| Layer | Technology |
+| --- | --- |
+| UI | Angular 22 (standalone components + signals) |
+| Language | TypeScript |
+| Tooling | Angular CLI |
+| Persistence | `localStorage` |
+| Tests | Vitest via Angular unit-test builder |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## How to run locally
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Opens the Angular dev server (typically `http://localhost:4200`).
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Tests
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Production build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Project layout
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/app.ts` — board state, filters, undo
+- `src/app/ticket.ts` — ticket type and helpers
+- `src/app/storage.ts` — load/save `localStorage`
+- `src/app/ticket-form/` — shared add/edit dialog
+- `src/app/ticket-column/` / `ticket-card/` — columns, cards, drag/drop
+- `src/app/filter-bar/` — search + status filter
+- `src/app/ticket.spec.ts` / `app.spec.ts` — core behavior tests

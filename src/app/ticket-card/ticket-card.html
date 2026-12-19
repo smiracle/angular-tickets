@@ -1,0 +1,46 @@
+<article
+  class="ticket-card"
+  [id]="ticket().id"
+  draggable="true"
+  (dragstart)="onDragStart($event)"
+  tabindex="0"
+  [attr.aria-label]="'Ticket: ' + ticket().name"
+>
+  <div class="ticket-heading">
+    <button
+      type="button"
+      class="ticket-title-button"
+      (click)="edit.emit(ticket())"
+    >
+      {{ ticket().name }}
+    </button>
+    <div class="ticket-buttons">
+      <app-ticket-card-button
+        [iconSrc]="arrowTop"
+        alt="Move to top"
+        (pressed)="onMoveToTop()"
+      />
+      <app-ticket-card-button
+        [iconSrc]="arrowLeft"
+        alt="Move left"
+        (pressed)="onMoveLeft()"
+      />
+      <app-ticket-card-button
+        [iconSrc]="arrowRight"
+        alt="Move right"
+        (pressed)="onMoveRight()"
+      />
+      <app-ticket-card-button
+        [iconSrc]="trash"
+        alt="Delete ticket"
+        (pressed)="deleteTicket.emit(ticket().id)"
+      />
+    </div>
+  </div>
+  @if (ticket().description) {
+    <p class="card-description">{{ ticket().description }}</p>
+  }
+  <button type="button" class="edit-link" (click)="edit.emit(ticket())">
+    Edit
+  </button>
+</article>
