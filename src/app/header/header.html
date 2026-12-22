@@ -2,6 +2,16 @@
   <div>
     <h1>Steven's Tickets</h1>
     <p class="tagline">Kanban board with drag and drop</p>
-    <button type="button" (click)="addTicket.emit()">Add Ticket</button>
+    <div class="header-actions">
+      <button type="button" (click)="addTicket.emit()">Add Ticket</button>
+      <a
+        class="version-link"
+        href="https://react-tickets.netlify.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View React version ↗
+      </a>
+    </div>
   </div>
 </header>

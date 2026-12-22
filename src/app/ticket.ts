@@ -1,10 +1,15 @@
 export type TicketStatus = 'Todo' | 'InProgress' | 'Done';
 
+export type TicketPriority = 'Low' | 'Medium' | 'High';
+
+export const PRIORITIES: TicketPriority[] = ['Low', 'Medium', 'High'];
+
 export type Ticket = {
   id: string;
   name: string;
   description: string;
   status: TicketStatus;
+  priority: TicketPriority;
 };
 
 export const COLUMNS: { status: TicketStatus; label: string }[] = [
@@ -29,12 +34,14 @@ export function createTicket(
   name: string,
   description: string,
   status: TicketStatus,
+  priority: TicketPriority = 'Medium',
 ): Ticket {
   return {
     id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     name,
     description,
     status,
+    priority,
   };
 }
 
@@ -83,7 +90,7 @@ export function deleteTicket(tickets: Ticket[], ticketId: string): Ticket[] {
 export function updateTicket(
   tickets: Ticket[],
   ticketId: string,
-  changes: Partial<Pick<Ticket, 'name' | 'description' | 'status'>>,
+  changes: Partial<Pick<Ticket, 'name' | 'description' | 'status' | 'priority'>>,
 ): Ticket[] {
   return tickets.map((ticket) =>
     ticket.id === ticketId ? { ...ticket, ...changes } : ticket,

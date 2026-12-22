@@ -108,6 +108,7 @@ export class App implements OnDestroy {
         name: ticket.name,
         description: ticket.description,
         status: ticket.status,
+        priority: ticket.priority,
       }),
     );
   }

@@ -40,7 +40,9 @@
   @if (ticket().description) {
     <p class="card-description">{{ ticket().description }}</p>
   }
-  <button type="button" class="edit-link" (click)="edit.emit(ticket())">
-    Edit
-  </button>
+  <div class="card-footer">
+    <span [class]="'priority-badge priority-' + ticket().priority.toLowerCase()">
+      {{ ticket().priority }}
+    </span>
+  </div>
 </article>

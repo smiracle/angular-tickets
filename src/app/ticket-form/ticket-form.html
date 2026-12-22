@@ -52,6 +52,19 @@
         }
       </select>
 
+      <label class="field-label" for="ticket-priority">Priority</label>
+      <select
+        id="ticket-priority"
+        name="priority"
+        [ngModel]="priority()"
+        (ngModelChange)="onPriorityChange($event)"
+        class="add-ticket-margin-bottom"
+      >
+        @for (level of priorities; track level) {
+          <option [value]="level">{{ level }}</option>
+        }
+      </select>
+
       <div class="inputBlock">
         <button type="submit">
           {{ mode() === 'edit' ? 'Save Changes' : 'Add Ticket' }}

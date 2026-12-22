@@ -14,14 +14,16 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders the board header and sample ticket', async () => {
+  it('renders the board header and sample tickets across columns', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
       "Steven's Tickets",
     );
-    expect(compiled.textContent).toContain('Sample ticket name');
+    expect(compiled.textContent).toContain('Design onboarding flow');
+    expect(compiled.textContent).toContain('Build drag-and-drop columns');
+    expect(compiled.textContent).toContain('Persist board to localStorage');
   });
 
   it('adds a ticket from the form', async () => {
@@ -64,7 +66,10 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const moveRight = compiled.querySelector(
+    const firstCard = compiled.querySelector(
+      '[aria-label="Ticket: Design onboarding flow"]',
+    ) as HTMLElement;
+    const moveRight = firstCard.querySelector(
       'button[aria-label="Move right"]',
     ) as HTMLButtonElement;
     moveRight.click();
@@ -74,7 +79,7 @@ describe('App', () => {
     const inProgress = compiled.querySelector(
       '[aria-label="In Progress column"]',
     );
-    expect(inProgress?.textContent).toContain('Sample ticket name');
+    expect(inProgress?.textContent).toContain('Design onboarding flow');
   });
 
   it('deletes a ticket after confirmation and supports undo', async () => {
@@ -83,7 +88,10 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const deleteButton = compiled.querySelector(
+    const firstCard = compiled.querySelector(
+      '[aria-label="Ticket: Design onboarding flow"]',
+    ) as HTMLElement;
+    const deleteButton = firstCard.querySelector(
       'button[aria-label="Delete ticket"]',
     ) as HTMLButtonElement;
     deleteButton.click();
@@ -91,9 +99,9 @@ describe('App', () => {
     await fixture.whenStable();
 
     expect(
-      compiled.querySelector('[aria-label="Ticket: Sample ticket name"]'),
+      compiled.querySelector('[aria-label="Ticket: Design onboarding flow"]'),
     ).toBeNull();
-    expect(compiled.textContent).toContain('Deleted "Sample ticket name"');
+    expect(compiled.textContent).toContain('Deleted "Design onboarding flow"');
 
     const undo = Array.from(compiled.querySelectorAll('button')).find(
       (button) => button.textContent?.trim() === 'Undo',
@@ -103,7 +111,7 @@ describe('App', () => {
     await fixture.whenStable();
 
     expect(
-      compiled.querySelector('[aria-label="Ticket: Sample ticket name"]'),
+      compiled.querySelector('[aria-label="Ticket: Design onboarding flow"]'),
     ).toBeTruthy();
   });
 });

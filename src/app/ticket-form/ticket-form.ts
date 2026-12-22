@@ -9,7 +9,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { COLUMNS, createTicket, Ticket, TicketStatus } from '../ticket';
+import {
+  COLUMNS,
+  createTicket,
+  PRIORITIES,
+  Ticket,
+  TicketPriority,
+  TicketStatus,
+} from '../ticket';
 
 @Component({
   selector: 'app-ticket-form',
@@ -18,6 +25,7 @@ import { COLUMNS, createTicket, Ticket, TicketStatus } from '../ticket';
 })
 export class TicketForm implements OnDestroy {
   readonly columns = COLUMNS;
+  readonly priorities = PRIORITIES;
 
   readonly mode = input.required<'add' | 'edit'>();
   readonly initialTicket = input<Ticket | undefined>(undefined);
@@ -28,6 +36,7 @@ export class TicketForm implements OnDestroy {
   readonly name = signal('');
   readonly description = signal('');
   readonly status = signal<TicketStatus>('Todo');
+  readonly priority = signal<TicketPriority>('Medium');
   readonly error = signal('');
 
   private readonly titleInput =
@@ -44,6 +53,7 @@ export class TicketForm implements OnDestroy {
       this.name.set(initial?.name ?? '');
       this.description.set(initial?.description ?? '');
       this.status.set(initial?.status ?? 'Todo');
+      this.priority.set(initial?.priority ?? 'Medium');
       this.titleInput()?.nativeElement.focus();
     });
 
@@ -65,6 +75,10 @@ export class TicketForm implements OnDestroy {
     this.status.set(value as TicketStatus);
   }
 
+  onPriorityChange(value: string): void {
+    this.priority.set(value as TicketPriority);
+  }
+
   onSubmit(event: Event): void {
     event.preventDefault();
     const title = this.name().trim();
@@ -81,10 +95,16 @@ export class TicketForm implements OnDestroy {
         name: title,
         description: this.description().trim(),
         status: this.status(),
+        priority: this.priority(),
       });
     } else {
       this.save.emit(
-        createTicket(title, this.description().trim(), this.status()),
+        createTicket(
+          title,
+          this.description().trim(),
+          this.status(),
+          this.priority(),
+        ),
       );
     }
     this.close.emit();
